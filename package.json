@@ -1,10 +1,9 @@
 {
-  "name": "penales-por-el-llavero",
+  "name": "penales-eventos",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Mini juego de penales de Las Camisetas de Luifa: meté 3 goles en 5 tiros y ganate un llavero.",
-  "license": "MIT",
   "engines": {
     "node": ">=20.19"
   },

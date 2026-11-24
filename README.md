@@ -1,6 +1,6 @@
 # Penales por el Llavero
 
-**[▶ Jugá online](https://xavier-720.github.io/penales-por-el-llavero/)** · [Repositorio](https://github.com/Xavier-720/penales-por-el-llavero)
+**[▶ Jugá online](https://xavier-720.github.io/penales-eventos/)** · [Repositorio](https://github.com/Xavier-720/penales-eventos)
 
 Microjuego de penales para **Las Camisetas de Luifa** (Charata, Chaco): cinco remates, un arquero que se tira al azar y un llavero de premio. Pensado para jugarse en el celular, en una tablet del local o en pantalla completa durante la feria.
 
@@ -100,7 +100,3 @@ También podés publicar con Netlify, Vercel o cualquier hosting estático: solo
 - **Logo e iconos**: reemplazá `src/assets/img/logo.*` y los PNG de `public/`. Si cambiás las capturas, actualizá `docs/` y `public/og-image.png`.
 
 El motor (`engine.ts`) no conoce el DOM: por eso las decisiones de cada jugada son deterministas si se le pasa una función `random`, y por eso los tests pueden fijar el azar con `Math.random = () => 0.1`.
-
-## Licencia
-
-[MIT](LICENSE) © Las Camisetas de Luifa.
