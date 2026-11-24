@@ -1,5 +1,7 @@
 # Penales por el Llavero
 
+**[▶ Jugá online](https://xavier-720.github.io/penales-por-el-llavero/)** · [Repositorio](https://github.com/Xavier-720/penales-por-el-llavero)
+
 Microjuego de penales para **Las Camisetas de Luifa** (Charata, Chaco): cinco remates, un arquero que se tira al azar y un llavero de premio. Pensado para jugarse en el celular, en una tablet del local o en pantalla completa durante la feria.
 
 ![Pantalla de inicio](docs/preview-desktop.png)
@@ -86,11 +88,7 @@ npx playwright install chromium
 2. El workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) compila y publica `dist/` en cada push a `main`.
 3. El build usa `base: './'`, así que funciona tanto en `usuario.github.io` como en `usuario.github.io/repositorio/`.
 
-Los tags de Open Graph apuntan a `og-image.png` de forma relativa. Cuando tengas el dominio definitivo, conviene reemplazarlos por la URL absoluta:
-
-```html
-<meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/og-image.png" />
-```
+Los tags de Open Graph ya apuntan a la URL absoluta de GitHub Pages (`og-image.png`). Si publicás en otro dominio, actualizá `og:url`, `og:image` y `twitter:image` en `index.html`.
 
 También podés publicar con Netlify, Vercel o cualquier hosting estático: solo necesitás servir `dist/`.
 
