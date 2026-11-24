@@ -1,0 +1,251 @@
+/* ==========================================================================
+   Overlays: intro, pantalla final y confeti
+   ========================================================================== */
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  overflow: auto;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(242, 194, 48, 0.18), transparent 58%),
+    rgba(10, 18, 32, 0.93);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.sound-fab {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top, 0px));
+  right: max(14px, env(safe-area-inset-right, 0px));
+  z-index: 2;
+  padding: 10px;
+  border-radius: 50%;
+  background: rgba(12, 7, 22, 0.55);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.sound-fab .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.intro-logo {
+  display: block;
+}
+.intro-logo img {
+  display: block;
+  width: clamp(150px, 30vw, 260px);
+  height: auto;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
+  animation: rise 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.intro h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+  animation: rise 0.7s 0.15s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.intro h2 span {
+  color: var(--gold);
+}
+
+.intro-lead {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 14px;
+  animation: rise 0.7s 0.2s both;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: rise 0.7s 0.3s both;
+}
+.steps li {
+  max-width: 16ch;
+  padding: 8px 12px;
+  border: 1px solid rgba(244, 247, 242, 0.15);
+  border-radius: 8px;
+  background: rgba(244, 247, 242, 0.07);
+  color: var(--chalk);
+  font-size: 13px;
+  line-height: 1.15;
+}
+.steps li b {
+  display: block;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.record {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro .btn {
+  padding: 13px 30px;
+  font-size: 18px;
+  animation:
+    rise 0.7s 0.45s both,
+    glow 1.8s 1.2s ease-in-out infinite;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Pantalla final ---------- */
+.end {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  overflow: auto;
+  text-align: center;
+  background: rgba(10, 18, 32, 0.93);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.end h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(32px, 8vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+.end h2.win {
+  color: var(--gold);
+}
+
+.end p {
+  max-width: 36ch;
+  color: var(--muted);
+  font-size: 15px;
+}
+.end p b {
+  color: var(--chalk);
+}
+.end .end-sub {
+  color: var(--chalk);
+}
+.end .record-line {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.end .prize {
+  width: clamp(100px, 18vh, 160px);
+  transform-origin: 50% 8%;
+  animation:
+    drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1),
+    swing 2.4s ease-in-out 0.7s infinite;
+}
+
+.end .logo-sm img {
+  display: block;
+  width: min(130px, 28vw);
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+}
+
+.end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.timer {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- Confeti ---------- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti i {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: fall linear forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 0 8px rgba(242, 194, 48, 0.22);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.4);
+  }
+}
+
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(720deg);
+  }
+}

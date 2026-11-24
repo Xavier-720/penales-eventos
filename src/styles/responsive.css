@@ -1,0 +1,464 @@
+/* ==========================================================================
+   Responsive, pantalla completa y preferencias de movimiento
+   ========================================================================== */
+
+/* ---------- Tablet / escritorio ---------- */
+@media (min-width: 700px) {
+  .app {
+    gap: 14px;
+    padding-block: 18px;
+  }
+  h1 {
+    font-size: clamp(38px, 4.6vw, 58px);
+  }
+  .tagline {
+    font-size: 17px;
+  }
+  .brand-logo img {
+    height: 84px;
+  }
+  .scoreboard {
+    gap: 28px;
+    padding: 10px 22px;
+  }
+  .score-label {
+    font-size: 12px;
+  }
+  .score-num {
+    font-size: 46px;
+  }
+  .dot {
+    width: 40px;
+    height: 40px;
+    border-width: 3px;
+    font-size: 19px;
+  }
+  .shots .lbl {
+    font-size: 14px;
+  }
+  .msg {
+    font-size: 20px;
+  }
+  .rules {
+    font-size: 15px;
+  }
+  .btn {
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 20px;
+  }
+  .zones button::after {
+    width: 34%;
+    border-width: 4px;
+  }
+  .intro h2 {
+    font-size: clamp(38px, 5.4vw, 60px);
+  }
+  .intro-lead {
+    font-size: 17px;
+  }
+  .steps {
+    gap: 13px;
+  }
+  .steps li {
+    padding: 11px 17px;
+    font-size: 16px;
+  }
+  .steps li b {
+    font-size: 30px;
+  }
+  .intro .btn {
+    padding: 16px 40px;
+    font-size: 24px;
+  }
+  .end h2 {
+    font-size: clamp(42px, 5.6vw, 70px);
+  }
+  .end p {
+    font-size: 19px;
+  }
+  .chip-btn {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .chip-btn .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* ---------- Escritorio con poca altura: compactar overlays ---------- */
+@media (min-width: 700px) and (max-height: 700px) {
+  .intro {
+    gap: 9px;
+    padding: 12px;
+  }
+  .intro-logo img {
+    width: 170px;
+  }
+  .intro h2 {
+    font-size: 34px;
+  }
+  .intro-lead {
+    display: none;
+  }
+  .steps {
+    gap: 7px;
+  }
+  .steps li {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .steps li b {
+    font-size: 19px;
+  }
+  .intro .btn {
+    padding: 10px 22px;
+    font-size: 16px;
+  }
+  .hint {
+    display: none;
+  }
+
+  .end {
+    gap: 7px;
+    padding: 12px;
+  }
+  .end .prize {
+    width: 110px;
+  }
+  .end h2 {
+    font-size: 46px;
+  }
+  .end p {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 700px) and (max-height: 520px) {
+  .intro-logo img {
+    width: 96px;
+  }
+  .steps {
+    display: none;
+  }
+  .end .prize {
+    display: none;
+  }
+  .end .logo-sm img {
+    width: 70px;
+  }
+}
+
+/* ---------- Tablet horizontal: arco a la izquierda, marcador a la derecha ---------- */
+@media (orientation: landscape) and (min-width: 700px) {
+  .app {
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 28%);
+    grid-template-areas:
+      'stage head'
+      'stage foot';
+    column-gap: 24px;
+  }
+  .stage-box {
+    grid-area: stage;
+    height: 100%;
+  }
+  .topbar {
+    grid-area: head;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .brand-logo img {
+    width: min(100%, 210px);
+    height: auto;
+  }
+  .scoreboard {
+    justify-content: space-around;
+  }
+  .foot {
+    grid-area: foot;
+    align-self: end;
+    align-items: flex-start;
+  }
+  .shots {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 7px;
+  }
+  .shots .dot {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+  .msg,
+  .rules {
+    text-align: left;
+  }
+  .actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 699px) {
+  .app {
+    padding: max(10px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px))
+      max(10px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    gap: 8px;
+  }
+
+  .brand {
+    flex: 1 1 240px;
+    gap: 10px;
+  }
+  .brand-logo img {
+    height: 48px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+  .tagline {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+  .scoreboard {
+    gap: 15px;
+    padding: 5px 12px;
+  }
+  .score-label {
+    font-size: 9px;
+  }
+  .score-num {
+    font-size: 27px;
+  }
+
+  .zones button::after {
+    width: 34%;
+  }
+
+  .msg {
+    font-size: 14px;
+  }
+  .rules {
+    font-size: 11px;
+  }
+  .dot {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+  .chip-btn {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .intro {
+    gap: 10px;
+    padding: max(20px, env(safe-area-inset-top, 0px)) 20px
+      max(20px, env(safe-area-inset-bottom, 0px));
+  }
+  .intro-logo img {
+    width: min(44vw, 190px);
+  }
+  .intro h2 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+  .intro-lead {
+    display: block;
+    font-size: 13px;
+  }
+  .steps {
+    display: flex;
+    gap: 6px;
+  }
+  .steps li {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+  .steps li b {
+    font-size: 19px;
+  }
+  .intro .btn {
+    padding: 12px 26px;
+    font-size: 17px;
+  }
+  .hint {
+    display: block;
+  }
+
+  .end {
+    gap: 8px;
+    padding: 20px 20px max(20px, env(safe-area-inset-bottom, 0px));
+  }
+  .end .prize {
+    width: min(30vw, 130px);
+  }
+  .end h2 {
+    font-size: clamp(30px, 9vw, 44px);
+  }
+  .end p {
+    font-size: 14px;
+  }
+  .end .logo-sm img {
+    width: min(28vw, 110px);
+  }
+  .end-actions {
+    gap: 8px;
+  }
+  .end .btn {
+    padding: 11px 20px;
+    font-size: 15px;
+  }
+}
+
+/* Móvil bajito: compactar sin perder lo esencial */
+@media (max-width: 699px) and (max-height: 620px) {
+  .intro {
+    gap: 7px;
+  }
+  .intro-logo img {
+    width: min(32vw, 125px);
+  }
+  .intro-lead {
+    display: none;
+  }
+  .steps li {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .steps li b {
+    font-size: 16px;
+  }
+  .intro .btn {
+    padding: 10px 20px;
+    font-size: 15px;
+  }
+  .hint {
+    display: none;
+  }
+  .end .prize {
+    width: min(22vw, 92px);
+  }
+  .end .logo-sm img {
+    width: min(22vw, 80px);
+  }
+  .end h2 {
+    font-size: clamp(26px, 8vw, 36px);
+  }
+  .end p {
+    font-size: 12px;
+  }
+  .end .btn {
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+}
+
+/* Teléfono horizontal: intro en dos columnas para no cortar nada */
+@media (orientation: landscape) and (max-height: 520px) {
+  .intro {
+    width: min(100%, 900px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-rows: repeat(5, auto);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'logo title'
+      'logo lead'
+      'logo steps'
+      'logo btn'
+      'logo hint';
+    align-content: center;
+    justify-items: start;
+    column-gap: 22px;
+    row-gap: 7px;
+    text-align: left;
+  }
+  .intro-logo {
+    grid-area: logo;
+    align-self: center;
+  }
+  .intro-logo img {
+    width: min(24vw, 140px);
+  }
+  .intro h2 {
+    grid-area: title;
+    font-size: clamp(22px, 4.5vw, 34px);
+  }
+  .intro-lead {
+    grid-area: lead;
+    display: block;
+  }
+  .steps {
+    grid-area: steps;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .intro .btn {
+    grid-area: btn;
+  }
+  .hint {
+    grid-area: hint;
+    display: block;
+  }
+
+  .end {
+    gap: 6px;
+  }
+  .end .prize {
+    display: none;
+  }
+  .end .logo-sm img {
+    width: min(12vw, 70px);
+  }
+}
+
+/* ---------- Pantalla completa (modo kiosco) ---------- */
+.stage-box:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+.stage-box:fullscreen .stage {
+  width: min(100vw, calc(100vh * 4 / 3.5));
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .intro *,
+  .ads-text span,
+  .intro .btn {
+    animation: none !important;
+  }
+  .ball,
+  .keeper,
+  .flash,
+  .keeper-shadow {
+    transition-duration: 0.01s;
+  }
+  .ball.spin svg,
+  .end .prize,
+  .keeper.ready,
+  .zones button::after,
+  .net.hit,
+  .stage.shake,
+  .confetti i {
+    animation: none !important;
+  }
+  .skip-link {
+    transition: none;
+  }
+}

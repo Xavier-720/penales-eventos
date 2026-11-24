@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Escenario: estadio nocturno, arco, arquero, pelota y zonas de puntería
+   ========================================================================== */
+
+.stage-box {
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  container-name: stagebox;
+}
+
+.stage {
+  position: relative;
+  width: min(100cqw, calc(100cqh * 4 / 3.5));
+  max-width: 100%;
+  aspect-ratio: 4 / 3.5;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(233, 171, 60, 0.18);
+  border-radius: 14px;
+  background: linear-gradient(#120b1f, #221636 60%, var(--night-2) 60%);
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.55),
+    0 2px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+.stage.shake {
+  animation: shake 0.35s;
+}
+
+/* Estadio: luces, tribuna, publicidad y césped */
+.stadium {
+  position: absolute;
+  inset: 0;
+}
+
+.lights {
+  position: absolute;
+  inset: -8% 0 auto;
+  height: 78%;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255, 255, 235, 0.34), transparent 38%),
+    radial-gradient(ellipse at 90% 0%, rgba(255, 255, 235, 0.34), transparent 38%),
+    radial-gradient(ellipse at 50% -8%, rgba(159, 176, 196, 0.12), transparent 55%);
+  filter: blur(2px);
+}
+
+.crowd {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 62%;
+  background:
+    radial-gradient(ellipse at 15% -5%, rgba(255, 255, 240, 0.35), transparent 35%),
+    radial-gradient(ellipse at 85% -5%, rgba(255, 255, 240, 0.35), transparent 35%),
+    radial-gradient(circle, rgba(159, 176, 196, 0.45) 1.4px, transparent 2px) 0 0 / 11px 11px,
+    radial-gradient(circle, rgba(108, 184, 230, 0.35) 1.4px, transparent 2px) 5px 5px / 11px 11px;
+}
+
+.ads {
+  position: absolute;
+  top: 54%;
+  right: 0;
+  left: 0;
+  height: 6%;
+  border-block: 2px solid var(--gold);
+  background: linear-gradient(var(--purple), #4a2163);
+}
+
+.ads-text {
+  position: absolute;
+  top: 54%;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 6%;
+  overflow: hidden;
+  color: var(--chalk);
+  font-family: var(--display);
+  font-size: clamp(10px, 2.4vw, 18px);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.ads-text span {
+  padding-left: 100%;
+  animation: marquee 16s linear infinite;
+}
+
+.grass {
+  position: absolute;
+  top: 60%;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), transparent 30%),
+    repeating-linear-gradient(90deg, var(--grass) 0 10%, var(--grass-2) 10% 20%);
+}
+
+.area {
+  position: absolute;
+  top: 81%;
+  right: -10%;
+  left: -10%;
+  height: 3px;
+  background: var(--chalk);
+  opacity: 0.8;
+}
+.area-l,
+.area-r {
+  position: absolute;
+  top: 81%;
+  bottom: 0;
+  width: 3px;
+  background: var(--chalk);
+  opacity: 0.8;
+}
+.area-l {
+  left: 8%;
+  transform: skewX(28deg);
+  transform-origin: top;
+}
+.area-r {
+  right: 8%;
+  transform: skewX(-28deg);
+  transform-origin: top;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(3, 2, 8, 0.35) 100%),
+    linear-gradient(transparent 82%, rgba(3, 2, 8, 0.28));
+}
+
+/* Arco */
+.goal {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  left: 6%;
+  height: 66%;
+}
+
+.net {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(45deg, rgba(244, 247, 242, 0.22) 0 1.5px, transparent 1.5px 16px),
+    repeating-linear-gradient(-45deg, rgba(244, 247, 242, 0.22) 0 1.5px, transparent 1.5px 16px),
+    linear-gradient(rgba(4, 8, 14, 0.55), rgba(4, 8, 14, 0.25));
+  transform-origin: var(--hx, 50%) var(--hy, 50%);
+}
+.net.hit {
+  animation: bulge 0.6s ease-out;
+}
+
+.post {
+  position: absolute;
+  z-index: 2;
+  background: linear-gradient(90deg, #cfd6cc, var(--chalk) 40%, #ffffff 55%, #c3cbbf);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+.post--l {
+  top: -3%;
+  bottom: 0;
+  left: -2.2%;
+  width: 2.4%;
+}
+.post--r {
+  top: -3%;
+  right: -2.2%;
+  bottom: 0;
+  width: 2.4%;
+}
+.post--t {
+  top: -3%;
+  right: -2.2%;
+  left: -2.2%;
+  height: 4.4%;
+  background: linear-gradient(#ffffff, var(--chalk) 50%, #c3cbbf);
+}
+
+.goal-shadow {
+  position: absolute;
+  top: 73%;
+  right: 4%;
+  left: 4%;
+  height: 3%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), transparent 70%);
+}
+
+/* Zonas de puntería */
+.zones {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  left: 6%;
+  z-index: 6;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  height: 66%;
+}
+
+.zones button {
+  all: unset;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.zones button::after {
+  content: '';
+  width: 30%;
+  aspect-ratio: 1;
+  border: 3px dashed rgba(242, 194, 48, 0.7);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(4, 8, 14, 0.35);
+  transition:
+    transform 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.zones button:hover::after {
+  transform: scale(1.15);
+  border-style: solid;
+  border-color: var(--gold);
+  background: rgba(242, 194, 48, 0.35);
+  animation: none;
+}
+
+.zones button:focus-visible::after {
+  border-style: solid;
+  border-color: var(--gold);
+  animation: none;
+}
+
+.zones button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -6px;
+}
+.zones.locked button {
+  pointer-events: none;
+}
+.zones.locked button::after {
+  opacity: 0;
+  animation: none;
+}
+
+/* Arquero */
+.keeper {
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  z-index: 4;
+  aspect-ratio: 70 / 110;
+  height: 60%;
+  transform: translate(-50%, -100%);
+  transform-origin: 50% 85%;
+  transition:
+    left 0.45s cubic-bezier(0.2, 0.85, 0.3, 1),
+    top 0.45s cubic-bezier(0.2, 0.85, 0.3, 1),
+    transform 0.45s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+.keeper.ready {
+  animation: sway 1.2s ease-in-out infinite;
+}
+
+.keeper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
+}
+
+.keeper-shadow {
+  position: absolute;
+  top: 74%;
+  left: 50%;
+  z-index: 3;
+  width: 22%;
+  height: 4%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.5), transparent 70%);
+  transition:
+    left 0.45s cubic-bezier(0.2, 0.85, 0.3, 1),
+    width 0.45s;
+}
+
+/* Pelota */
+.ball {
+  position: absolute;
+  top: 91%;
+  left: 50%;
+  z-index: 7;
+  width: 17%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition:
+    left 0.5s cubic-bezier(0.15, 0.7, 0.3, 1),
+    top 0.5s cubic-bezier(0.15, 0.7, 0.3, 1),
+    transform 0.5s cubic-bezier(0.15, 0.7, 0.3, 1);
+}
+.ball svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5));
+}
+.ball.spin svg {
+  animation: spin 0.5s linear;
+}
+
+/* Cartel GOL / ATAJÓ / AFUERA */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  color: var(--chalk);
+  font-family: var(--display);
+  font-size: clamp(48px, 15vw, 120px);
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 3px var(--night);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+  transform: scale(0.6) rotate(-6deg);
+  transition:
+    opacity 0.2s,
+    transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.flash.show {
+  opacity: 1;
+  transform: scale(1) rotate(-4deg);
+}
+.flash.gol {
+  color: var(--gold);
+}
+.flash.no {
+  color: var(--chalk);
+}
+
+@keyframes shake {
+  25% {
+    transform: translate(-4px, 2px);
+  }
+  50% {
+    transform: translate(4px, -2px);
+  }
+  75% {
+    transform: translate(-2px, 1px);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes bulge {
+  30% {
+    transform: scale(1.06);
+    filter: brightness(1.5);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translate(-52%, -100%);
+  }
+  50% {
+    transform: translate(-48%, -101%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(600deg);
+  }
+}
