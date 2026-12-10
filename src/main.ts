@@ -1,7 +1,6 @@
 import './styles/index.css';
 
-import logoPng from './assets/img/logo.png';
-import logoWebp from './assets/img/logo.webp';
+import logoSvg from './assets/img/logo.svg';
 import { GameAudio } from './game/audio';
 import {
   RULES,
@@ -380,7 +379,7 @@ function winTemplate(): string {
       <polygon points="50,78 67,90 61,110 39,110 33,90" fill="#0a1220"/>
       <path d="M50 78 V56 M67 90 L88 83 M61 110 L74 130 M39 110 L26 130 M33 90 L12 83" stroke="#0a1220" stroke-width="4"/>
     </svg>
-    <h2 class="win" id="endTitle">¡Ganaste el llavero!</h2>
+    <h2 class="win" id="endTitle">¡Ganaste el premio!</h2>
     <p class="end-sub">Gentileza de <b>Las Camisetas de Luifa</b></p>
     <p>Metiste <b>${round.goals} de ${round.shot}</b> penales. Mostrá esta pantalla en el local para retirar tu premio.</p>
     ${recordLine()}
@@ -396,8 +395,7 @@ function loseTemplate(): string {
   const goalsText = `${round.goals} gol${round.goals === 1 ? '' : 'es'}`;
   return `
     <picture class="logo-sm">
-      <source srcset="${logoWebp}" type="image/webp">
-      <img src="${logoPng}" width="520" height="476" alt="Las Camisetas de Luifa">
+      <img src="${logoSvg}" width="520" height="476" alt="Logo de Penales">
     </picture>
     <h2 id="endTitle">Esta vez no</h2>
     <p>Metiste <b>${goalsText}</b> y necesitabas ${RULES.goalsToWin}. El arquero tuvo su noche.</p>
@@ -521,12 +519,12 @@ function shareFeedback(button: HTMLButtonElement, text: string): void {
 }
 
 async function shareResult(button: HTMLButtonElement): Promise<void> {
-  const text = `Metí ${round.goals} de ${round.shot} penales en “Penales por el Llavero”. ¿Me superás?`;
+  const text = `Metí ${round.goals} de ${round.shot} penales en “Penales por un Premio”. ¿Me superás?`;
   const url = window.location.href.split('#')[0] ?? window.location.href;
 
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Penales por el Llavero', text, url });
+      await navigator.share({ title: 'Penales por un Premio', text, url });
       return;
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {

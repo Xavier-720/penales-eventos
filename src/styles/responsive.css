@@ -439,7 +439,6 @@
 /* ---------- Movimiento reducido ---------- */
 @media (prefers-reduced-motion: reduce) {
   .intro *,
-  .ads-text span,
   .intro .btn {
     animation: none !important;
   }

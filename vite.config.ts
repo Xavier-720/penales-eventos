@@ -13,10 +13,10 @@ export default defineConfig({
       injectRegister: 'auto',
       includeAssets: ['favicon-64.png', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Penales por el Llavero',
+        name: 'Penales por un Premio',
         short_name: 'Penales',
         description:
-          'Meté 3 goles en 5 penales y ganate un llavero de Las Camisetas de Luifa, Charata, Chaco.',
+          'Meté 3 goles en 5 penales y ganate un premio de Las Camisetas de Luifa, Charata, Chaco.',
         lang: 'es-AR',
         start_url: './',
         scope: './',
