@@ -59,37 +59,6 @@
     radial-gradient(circle, rgba(108, 184, 230, 0.35) 1.4px, transparent 2px) 5px 5px / 11px 11px;
 }
 
-.ads {
-  position: absolute;
-  top: 54%;
-  right: 0;
-  left: 0;
-  height: 6%;
-  border-block: 2px solid var(--gold);
-  background: linear-gradient(var(--purple), #4a2163);
-}
-
-.ads-text {
-  position: absolute;
-  top: 54%;
-  right: 0;
-  left: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  height: 6%;
-  overflow: hidden;
-  color: var(--chalk);
-  font-family: var(--display);
-  font-size: clamp(10px, 2.4vw, 18px);
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-}
-.ads-text span {
-  padding-left: 100%;
-  animation: marquee 16s linear infinite;
-}
-
 .grass {
   position: absolute;
   top: 60%;
@@ -364,12 +333,6 @@
   }
   75% {
     transform: translate(-2px, 1px);
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
   }
 }
 

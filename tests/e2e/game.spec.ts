@@ -13,7 +13,7 @@ async function openGame(page: Page): Promise<void> {
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
 }
 
-test.describe('Penales por el Llavero', () => {
+test.describe('Penales por un Premio', () => {
   test('gana al meter tres goles al medio', async ({ page }) => {
     await stubRandom(page, 0.1);
     await openGame(page);
@@ -29,7 +29,7 @@ test.describe('Penales por el Llavero', () => {
       }
     }
 
-    await expect(page.getByRole('heading', { name: '¡Ganaste el llavero!' })).toBeVisible({
+    await expect(page.getByRole('heading', { name: '¡Ganaste el premio!' })).toBeVisible({
       timeout: 6_000,
     });
     await expect(page.locator('#goals')).toHaveText('3');
@@ -37,7 +37,8 @@ test.describe('Penales por el Llavero', () => {
   });
 
   test('pierde cuando el arquero ataja los tres primeros', async ({ page }) => {
-    await stubRandom(page, 0.1);
+    // 0.9 queda por encima de la probabilidad de gol: todos los tiros se atajan.
+    await stubRandom(page, 0.9);
     await openGame(page);
     await page.getByRole('button', { name: '¡A patear!' }).click();
 
@@ -59,7 +60,7 @@ test.describe('Penales por el Llavero', () => {
   });
 
   test('la revancha reinicia el marcador', async ({ page }) => {
-    await stubRandom(page, 0.1);
+    await stubRandom(page, 0.9);
     await openGame(page);
     await page.getByRole('button', { name: '¡A patear!' }).click();
 

@@ -1,0 +1,19 @@
+# Configuración de Netlify: compila con Vite y publica la carpeta dist/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# El service worker no debe quedar cacheado, así los cambios llegan enseguida.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# Los assets con hash se pueden cachear por mucho tiempo.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -16,3 +16,6 @@ Thumbs.db
 
 *.local
 npm-debug.log*
+
+# Configuración local de Claude Code
+.claude/
