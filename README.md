@@ -1,6 +1,6 @@
 # Penales por un Premio
 
-**[▶ Jugá online](https://xavier-720.github.io/penales-eventos/)** · [Repositorio](https://github.com/Xavier-720/penales-eventos)
+**[▶ Jugá online](https://penaleseventos.netlify.app/)** · [Repositorio](https://github.com/Xavier-720/penales-eventos)
 
 Microjuego de penales para **Las Camisetas de Luifa** (Charata, Chaco): cinco remates, un arquero que se tira al azar y un premio. Pensado para jugarse en el celular, en una tablet del local o en pantalla completa durante la feria.
 
